@@ -1,0 +1,28 @@
+name: B12 Submission
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Submit application
+        env:
+          NAME: "Rajesh Gautam"
+          EMAIL: "rajeshwork365@gmail.com"
+          RESUME_LINK: "https://drive.google.com/file/d/1aaG_v3k0XMf3bY6YSAzDX0hVHubTe-4k/view?usp=drive_link"
+          REPOSITORY_LINK: "https://github.com/Rajesh295-dev/b12-application"
+          ACTION_RUN_LINK: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: python submit.py
